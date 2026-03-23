@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+<!-- Use inline style var for dynamic coloring passed down from app.py -->
+<div class="container animate-fade" style="text-align: center; --crop-color: {{ crop_info.color if crop_info else '#10b981' }};">
+    
+    {% if error %}
+        <h1 style="color: #ef4444;">Analysis Error</h1>
+        <div class="prediction-value" style="font-size: 1.5rem; color: #fca5a5;">
+            {{ error }}
+        </div>
+        <a href="/" class="btn-secondary">← Try Again</a>
+    {% else %}
+        
+        <!-- Animated visual crop result -->
+        <div class="crop-emoji-container">
+            <div class="glow-ring"></div>
+            <div class="crop-emoji">{{ crop_info.emoji if crop_info else '🪴' }}</div>
+        </div>
+        
+        <h1 style="font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 0; margin-top: 1rem; text-transform: uppercase; letter-spacing: 2px;">Optimal Crop Match</h1>
+        
+        <div class="prediction-value dynamic-glow">
+            {{ prediction }}
+        </div>
+        
+        {% if inputs %}
+        <!-- Showing a summary of user's inputs -->
+        <div class="input-summary">
+            <div class="input-summary-item">
+                <span>Nitrogen (N)</span>
+                <span>{{ inputs.N }}</span>
+            </div>
+            <div class="input-summary-item">
+                <span>Phosphorus (P)</span>
+                <span>{{ inputs.P }}</span>
+            </div>
+            <div class="input-summary-item">
+                <span>Potassium (K)</span>
+                <span>{{ inputs.K }}</span>
+            </div>
+            <div class="input-summary-item">
+                <span>Temperature</span>
+                <span>{{ inputs.temperature }} °C</span>
+            </div>
+            <div class="input-summary-item">
+                <span>Humidity</span>
+                <span>{{ inputs.humidity }}%</span>
+            </div>
+            <div class="input-summary-item">
+                <span>Soil pH</span>
+                <span>{{ inputs.ph }}</span>
+            </div>
+            <div class="input-summary-item" style="grid-column: span 2; border-bottom: none;">
+                <span>Rainfall</span>
+                <span>{{ inputs.rainfall }} mm</span>
+            </div>
+        </div>
+        {% endif %}
+        
+        <a href="/" class="btn-secondary">← Analyze Another Field</a>
+    {% endif %}
+    
+</div>
+{% endblock %}

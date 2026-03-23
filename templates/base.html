@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Precision Agriculture{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <!-- Global Navigation -->
+    <nav class="navbar">
+        <a href="/" class="nav-brand">🌱 CROP RECOMMENDATION</a>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <p>&copy; 2026 Furio, Imson, Mendoza. Precision Agriculture System.</p>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

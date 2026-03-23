@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Crop Recommendation System{% endblock %}
+
+{% block content %}
+<div class="container animate-fade">
+    <h1>Crop Recommendation</h1>
+    <p class="subtitle">Enter the environmental and soil conditions to find the optimal crop.</p>
+    
+    <form action="/predict" method="post" class="form-grid" id="predictForm">
+        <div class="form-group">
+            <label for="N">Nitrogen (N)</label>
+            <input type="number" step="any" id="N" name="N" required placeholder="e.g. 90">
+            <span class="input-hint">Ratio in soil</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="P">Phosphorus (P)</label>
+            <input type="number" step="any" id="P" name="P" required placeholder="e.g. 42">
+            <span class="input-hint">Ratio in soil</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="K">Potassium (K)</label>
+            <input type="number" step="any" id="K" name="K" required placeholder="e.g. 43">
+            <span class="input-hint">Ratio in soil</span>
+        </div>
+        
+        <div class="form-group">
+            <label for="temperature">Temperature (°C)</label>
+            <input type="number" step="any" id="temperature" name="temperature" required placeholder="e.g. 21.0">
+        </div>
+        
+        <div class="form-group">
+            <label for="humidity">Humidity (%)</label>
+            <input type="number" step="any" id="humidity" name="humidity" required placeholder="e.g. 82.0">
+        </div>
+        
+        <div class="form-group">
+            <label for="ph">Soil pH</label>
+            <input type="number" step="any" id="ph" name="ph" required placeholder="e.g. 6.5">
+            <span class="input-hint">Typically 4.0 - 9.0</span>
+        </div>
+        
+        <div class="form-group full-width">
+            <label for="rainfall">Rainfall (mm)</label>
+            <input type="number" step="any" id="rainfall" name="rainfall" required placeholder="e.g. 202.9">
+        </div>
+        
+        <button type="submit" id="submitBtn">Predict Best Crop</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('predictForm').addEventListener('submit', function() {
+        const btn = document.getElementById('submitBtn');
+        btn.innerHTML = 'Analyzing... <span style="display:inline-block; animation: pulseIcon 1s infinite alternate;">⏳</span>';
+        btn.style.opacity = '0.8';
+        btn.style.pointerEvents = 'none';
+    });
+</script>
+{% endblock %}
